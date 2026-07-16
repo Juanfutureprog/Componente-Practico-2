@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Índice de contactos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'contactos/css/style.css' %}">
+</head>
+<body>
+
+    <div class="drawer">
+
+        <header class="drawer__header">
+            <p class="drawer__eyebrow">Directorio interno</p>
+            <h1 class="drawer__title">Índice de contactos</h1>
+            <p class="drawer__subtitle">Registra, busca y mantén al día los datos del personal.</p>
+        </header>
+
+        <section class="panel panel--form" aria-labelledby="titulo-formulario">
+            <h2 id="titulo-formulario" class="panel__title">Ficha del contacto</h2>
+
+            <form id="form-contacto" novalidate>
+                {% csrf_token %}
+                <input type="hidden" id="contacto-id" value="">
+
+                <div class="campo">
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez" autocomplete="off">
+                    <p class="campo__error" data-error-for="nombre"></p>
+                </div>
+
+                <div class="campo">
+                    <label for="correo">Correo electrónico</label>
+                    <input type="text" id="correo" name="correo" placeholder="Ej. juan@empresa.com" autocomplete="off">
+                    <p class="campo__error" data-error-for="correo"></p>
+                </div>
+
+                <div class="campo">
+                    <label for="telefono">Número telefónico</label>
+                    <input type="text" id="telefono" name="telefono" placeholder="Ej. 0999999999" autocomplete="off">
+                    <p class="campo__error" data-error-for="telefono"></p>
+                </div>
+
+                <div class="panel__acciones">
+                    <button type="submit" id="btn-guardar" class="boton boton--primario">Guardar</button>
+                    <button type="button" id="btn-cancelar" class="boton boton--fantasma" hidden>Cancelar edición</button>
+                </div>
+
+                <p id="mensaje-formulario" class="mensaje-formulario" role="status" hidden></p>
+            </form>
+        </section>
+
+        <section class="panel panel--lista" aria-labelledby="titulo-lista">
+            <div class="buscador">
+                <span class="buscador__etiqueta">Buscar por nombre</span>
+                <div class="buscador__caja">
+                    <svg class="buscador__icono" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <circle cx="8.5" cy="8.5" r="6" stroke="currentColor" stroke-width="1.6"/>
+                        <line x1="13.1" y1="13.1" x2="18" y2="18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                    <input type="text" id="buscador" placeholder="Escribe un nombre… ej. ju" autocomplete="off">
+                </div>
+            </div>
+
+            <h2 id="titulo-lista" class="panel__title panel__title--con-contador">
+                Contactos <span id="contador-contactos" class="contador">0</span>
+            </h2>
+
+            <div id="lista-contactos" class="lista-contactos" aria-live="polite"></div>
+
+            <p id="estado-vacio" class="estado-vacio" hidden>
+                No se encontraron contactos. Ajusta la búsqueda o registra uno nuevo.
+            </p>
+        </section>
+    </div>
+
+    <div id="modal-confirmacion" class="modal" hidden>
+        <div class="modal__caja">
+            <p class="modal__texto">¿Eliminar a <strong id="modal-nombre"></strong> del índice? Esta acción no se puede deshacer.</p>
+            <div class="modal__acciones">
+                <button type="button" id="modal-cancelar" class="boton boton--fantasma">Cancelar</button>
+                <button type="button" id="modal-confirmar" class="boton boton--peligro">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.URLS = {
+            listaContactos: "{% url 'contactos:lista_contactos' %}",
+            detalleContacto: "{% url 'contactos:detalle_contacto' contacto_id=0 %}".replace('0', '__ID__'),
+        };
+    </script>
+    <script src="{% static 'contactos/js/app.js' %}"></script>
+</body>
+</html>
